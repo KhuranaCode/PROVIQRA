@@ -188,10 +188,13 @@ function ScrubText({ text, className = '' }) {
       {words.map((w, i) => {
         const em = w.startsWith('*');
         const clean = w.replace(/\*/g, '');
+        // The space must sit BETWEEN the inline-block spans, not inside them:
+        // trailing whitespace inside an inline-block collapses at its edge, so
+        // keeping it inside rendered every word jammed together.
         return (
-          <span key={i} className={em ? 'is-em' : ''}>
-            {clean}{' '}
-          </span>
+          <React.Fragment key={i}>
+            <span className={em ? 'is-em' : ''}>{clean}</span>{' '}
+          </React.Fragment>
         );
       })}
     </p>
