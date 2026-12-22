@@ -462,10 +462,16 @@ export default function Landing() {
                         <span key={i} className="lp-chip"><i>{k}</i>{v}</span>
                       ))
                     ) : (
-                      <span className="lp-chip"><i>Mode</i>Open match</span>
+                      <span className="lp-chip"><i>Mode</i>No criteria detected</span>
                     )}
                   </div>
                 </div>
+                {search.parsed.noCriteriaDetected && (
+                  <p className="lp-note">
+                    Nothing in that request named a role, skill, city or commitment, so this is the whole
+                    network in match order, not a fit ranking. Name a role, a skill or a city to see real matches.
+                  </p>
+                )}
                 <ol className="lp-rank">
                   {search.results.slice(0, 4).map((r, i) => (
                     <li key={r.candidate.id} style={{ '--i': i }}>
