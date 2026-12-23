@@ -121,7 +121,12 @@ export default function ConnectionModal({ candidate, onClose, onSend }) {
             <button type="button" className="btn btn-secondary" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" className="btn btn-primary">
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={!message.trim()}
+              style={{ opacity: message.trim() ? 1 : 0.55, cursor: message.trim() ? 'pointer' : 'not-allowed' }}
+            >
               Send Connection Request
             </button>
           </div>
